@@ -1,11 +1,50 @@
 package api
 
 import (
+	"os"
 	"testing"
 
 	"github.com/google/uuid"
 	"nofx/store"
 )
+
+func TestInitUserDefaultConfigsEnablesKCBrainFromEnvironment(t *testing.T) {
+	st, err := store.New(t.TempDir() + "/nofx.db")
+	if err != nil {
+		t.Fatalf("store.New failed: %v", err)
+	}
+	t.Cleanup(func() { _ = st.Close() })
+
+	const token = "kcbrain-test-token"
+	if err := os.Setenv("KCBRAIN_API_TOKEN", token); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.Unsetenv("KCBRAIN_API_TOKEN") })
+
+	s := &Server{store: st}
+	const userID = "kcbrain-user"
+	if err := s.initUserDefaultConfigs(userID, "en"); err != nil {
+		t.Fatalf("initUserDefaultConfigs failed: %v", err)
+	}
+
+	models, err := st.AIModel().List(userID)
+	if err != nil {
+		t.Fatalf("list AI models: %v", err)
+	}
+	if len(models) != 1 {
+		t.Fatalf("expected one configured model, got %d", len(models))
+	}
+	model := models[0]
+	if model.Provider != "kcbrain" || !model.Enabled {
+		t.Fatalf("kcbrain should be enabled, got provider=%q enabled=%v", model.Provider, model.Enabled)
+	}
+	if model.CustomAPIURL != "" || model.CustomModelName != "gemma4:12b-it-qat" {
+		t.Fatalf("unexpected kcbrain defaults: url=%q model=%q", model.CustomAPIURL, model.CustomModelName)
+	}
+	if model.APIKey.String() != token {
+		t.Fatal("kcbrain token was not saved")
+	}
+}
 
 func TestCreateDefaultStrategiesUsesOneReadyToRunClaw402Preset(t *testing.T) {
 	st, err := store.New(t.TempDir() + "/nofx.db")

@@ -3,11 +3,13 @@ package api
 import (
 	"fmt"
 	"net/http"
+	"os"
 	"strings"
 	"time"
 
 	"nofx/auth"
 	"nofx/logger"
+	"nofx/mcp"
 	"nofx/store"
 
 	"github.com/gin-gonic/gin"
@@ -215,6 +217,20 @@ func (s *Server) initUserDefaultConfigs(userID string, lang string) error {
 	if err := s.createDefaultStrategies(userID, lang); err != nil {
 		logger.Warnf("Failed to create default strategies for user %s: %v", userID, err)
 		// Non-fatal: user can create strategies manually
+	}
+	if token := strings.TrimSpace(os.Getenv("KCBRAIN_API_TOKEN")); token != "" {
+		if err := s.store.AIModel().UpdateWithName(
+			userID,
+			mcp.ProviderKCBrain,
+			"Kurage Crypto Brain",
+			true,
+			token,
+			"",
+			mcp.DefaultKCBrainModel,
+		); err != nil {
+			return fmt.Errorf("failed to configure kcbrain model: %w", err)
+		}
+		logger.Infof("  ✓ Configured Kurage Crypto Brain as an enabled model")
 	}
 	logger.Infof("✓ User %s registration completed with default strategies", userID)
 	return nil
