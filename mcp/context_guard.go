@@ -5,6 +5,8 @@ import (
 	"unicode/utf8"
 )
 
+const contextTruncationMarker = "\n\n...[middle truncated to fit model context]...\n\n"
+
 // estimateMessageTokens estimates the token count for a list of chat messages.
 // Uses ~3 chars per token heuristic (conservative for mixed CJK/English text).
 // Each message has ~10 tokens overhead for role/formatting.
@@ -28,6 +30,31 @@ func estimateMessageTokensAny(messages []map[string]any) int {
 		total += charCount/3 + 10
 	}
 	return total
+}
+
+// truncateMessageContent preserves the beginning and end of a large prompt.
+// Trading prompts keep account context near the beginning and recent market
+// evidence/output instructions near the end, so retaining both is safer than
+// dropping either side entirely.
+func truncateMessageContent(content string, tokenBudget int) (string, bool) {
+	charBudget := (tokenBudget - 10) * 3
+	if charBudget <= 0 {
+		return content, false
+	}
+	runes := []rune(content)
+	marker := []rune(contextTruncationMarker)
+	if len(runes) <= charBudget || charBudget <= len(marker)+2 {
+		return content, false
+	}
+
+	kept := charBudget - len(marker)
+	head := kept / 2
+	tail := kept - head
+	result := make([]rune, 0, charBudget)
+	result = append(result, runes[:head]...)
+	result = append(result, marker...)
+	result = append(result, runes[len(runes)-tail:]...)
+	return string(result), true
 }
 
 // truncateMessages removes oldest non-system messages until estimated tokens
@@ -82,6 +109,17 @@ func truncateMessages(messages []map[string]string, maxContext, maxTokens int) (
 		otherMsgs = otherMsgs[1:]
 		removed++
 	}
+	if len(otherMsgs) == 1 && estimateMessageTokens(otherMsgs) > remainingBudget {
+		if content, changed := truncateMessageContent(otherMsgs[0]["content"], remainingBudget); changed {
+			clipped := make(map[string]string, len(otherMsgs[0]))
+			for key, value := range otherMsgs[0] {
+				clipped[key] = value
+			}
+			clipped["content"] = content
+			otherMsgs[0] = clipped
+			removed++
+		}
+	}
 
 	if removed == 0 {
 		return messages, 0
@@ -134,6 +172,20 @@ func truncateMessagesAny(messages []map[string]any, maxContext, maxTokens int) (
 		}
 		otherMsgs = otherMsgs[1:]
 		removed++
+	}
+	if len(otherMsgs) == 1 && estimateMessageTokensAny(otherMsgs) > remainingBudget {
+		content, ok := otherMsgs[0]["content"].(string)
+		if ok {
+			if content, changed := truncateMessageContent(content, remainingBudget); changed {
+				clipped := make(map[string]any, len(otherMsgs[0]))
+				for key, value := range otherMsgs[0] {
+					clipped[key] = value
+				}
+				clipped["content"] = content
+				otherMsgs[0] = clipped
+				removed++
+			}
+		}
 	}
 
 	if removed == 0 {

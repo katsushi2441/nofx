@@ -22,6 +22,9 @@ func TestKCBrainClientDefaultsAndAuthentication(t *testing.T) {
 	if client.Model != mcp.DefaultKCBrainModel {
 		t.Fatalf("model = %q, want %q", client.Model, mcp.DefaultKCBrainModel)
 	}
+	if client.Cfg.MaxContext != 20000 {
+		t.Fatalf("max context = %d, want 20000", client.Cfg.MaxContext)
+	}
 	header := http.Header{}
 	client.SetAuthHeader(header)
 	if got := header.Get("X-KCBrain-Token"); got != "local-secret" {

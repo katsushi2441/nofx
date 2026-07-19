@@ -53,7 +53,7 @@ func TestTruncateMessages_TruncatesOldest(t *testing.T) {
 	// Create messages that definitely exceed a small context limit
 	msgs := []map[string]string{
 		{"role": "system", "content": "System prompt"},
-		{"role": "user", "content": strings.Repeat("old message ", 500)},     // ~2000 chars
+		{"role": "user", "content": strings.Repeat("old message ", 500)},      // ~2000 chars
 		{"role": "assistant", "content": strings.Repeat("old reply ", 500)},   // ~2000 chars
 		{"role": "user", "content": strings.Repeat("newer msg ", 500)},        // ~2000 chars
 		{"role": "assistant", "content": strings.Repeat("newer reply ", 500)}, // ~2000 chars
@@ -121,5 +121,45 @@ func TestTruncateMessages_KeepsAtLeastOneNonSystem(t *testing.T) {
 	}
 	if nonSystem < 1 {
 		t.Error("should keep at least 1 non-system message")
+	}
+}
+
+func TestTruncateMessages_ClipsSingleLargeUserMessage(t *testing.T) {
+	prefix := "ACCOUNT CONTEXT\n"
+	suffix := "\nOUTPUT CONTRACT"
+	msgs := []map[string]string{
+		{"role": "system", "content": "System rules"},
+		{"role": "user", "content": prefix + strings.Repeat("market evidence ", 2000) + suffix},
+	}
+
+	result, removed := truncateMessages(msgs, 2000, 500)
+	if removed != 1 {
+		t.Fatalf("expected one clipped message, got %d", removed)
+	}
+	content := result[1]["content"]
+	if !strings.HasPrefix(content, prefix) || !strings.HasSuffix(content, suffix) {
+		t.Fatal("clipped content must preserve both beginning and end")
+	}
+	if !strings.Contains(content, contextTruncationMarker) {
+		t.Fatal("clipped content must explain that its middle was truncated")
+	}
+	if estimateMessageTokens(result) > 1500 {
+		t.Fatalf("messages still exceed input budget: %d", estimateMessageTokens(result))
+	}
+}
+
+func TestTruncateMessagesAny_ClipsSingleLargeUserMessage(t *testing.T) {
+	msgs := []map[string]any{
+		{"role": "system", "content": "System rules"},
+		{"role": "user", "content": "HEAD" + strings.Repeat("x", 10000) + "TAIL"},
+	}
+
+	result, removed := truncateMessagesAny(msgs, 1000, 250)
+	if removed != 1 {
+		t.Fatalf("expected one clipped message, got %d", removed)
+	}
+	content, ok := result[1]["content"].(string)
+	if !ok || !strings.HasPrefix(content, "HEAD") || !strings.HasSuffix(content, "TAIL") {
+		t.Fatalf("unexpected clipped content: %T", result[1]["content"])
 	}
 }

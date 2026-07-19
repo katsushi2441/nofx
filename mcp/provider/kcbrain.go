@@ -29,6 +29,10 @@ func NewKCBrainClientWithOptions(opts ...mcp.ClientOption) mcp.AIClient {
 		mcp.WithProvider(mcp.ProviderKCBrain),
 		mcp.WithModel(mcp.DefaultKCBrainModel),
 		mcp.WithBaseURL(mcp.DefaultKCBrainBaseURL),
+		// Gemma 4's 32K context needs room reserved for the decision JSON.
+		// The conservative client limit also compensates for mixed text and
+		// numeric market data tokenizing more densely than the generic estimate.
+		mcp.WithMaxContext(20000),
 		mcp.WithHTTPClient(newLocalKCBrainHTTPClient()),
 	}
 	baseClient := mcp.NewClient(append(kcbrainOpts, opts...)...).(*mcp.Client)
