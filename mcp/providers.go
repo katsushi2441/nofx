@@ -12,6 +12,7 @@ const (
 	ProviderGrok     = "grok"
 	ProviderKimi     = "kimi"
 	ProviderMiniMax  = "minimax"
+	ProviderKCBrain  = "kcbrain"
 
 	ProviderClaw402 = "claw402"
 
@@ -26,4 +27,8 @@ const (
 	// Default MiniMax configuration (used by WithMiniMaxConfig convenience option)
 	DefaultMiniMaxBaseURL = "https://api.minimax.io/v1"
 	DefaultMiniMaxModel   = "MiniMax-M2.7"
+
+	// Default Kurage Crypto Brain configuration for a local kcbrain service.
+	DefaultKCBrainBaseURL = "http://127.0.0.1:18328/v1"
+	DefaultKCBrainModel   = "gemma4:12b-it-qat"
 )

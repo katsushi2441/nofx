@@ -10,6 +10,10 @@ NOFX now supports using any OpenAI-compatible API format, including:
 
 ## Configuration Method
 
+### Kurage Crypto Brain
+
+When kcbrain runs on the same host, select **Kurage Crypto Brain** in the AI model settings and enter its `KCBRAIN_API_TOKEN`. NOFX uses `http://127.0.0.1:18328/v1` and `gemma4:12b-it-qat` by default, so no custom URL or model name is required. Market collection, strategy prompts, response validation, risk controls, and exchange execution remain inside NOFX; kcbrain supplies only the LLM completion.
+
 ~~Add trader using custom API in `config.json` (deprecated):~~
 
 *Note: Custom APIs and traders are now configured through the Web interface. config.json only retains basic settings.*

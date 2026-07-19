@@ -31,6 +31,8 @@ export function getModelDisplayName(modelId: string): string {
       return 'Qwen'
     case 'claude':
       return 'Claude'
+    case 'kcbrain':
+      return 'Kurage Crypto Brain'
     default:
       return modelId.toUpperCase()
   }
@@ -128,6 +130,11 @@ export const AI_PROVIDER_CONFIG: Record<string, AIProviderConfig> = {
     defaultModel: 'MiniMax-M2.7',
     apiUrl: 'https://platform.minimax.io',
     apiName: 'MiniMax',
+  },
+  kcbrain: {
+    defaultModel: 'gemma4:12b-it-qat',
+    apiUrl: 'https://github.com/katsushi2441/kcbrain',
+    apiName: 'Kurage Crypto Brain',
   },
   claw402: {
     defaultModel: DEFAULT_CLAW402_MODEL,
