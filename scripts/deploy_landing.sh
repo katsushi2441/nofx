@@ -10,8 +10,11 @@ remote="/web/nofx_exbridge_jp"
 files=(
   index.html
   nofx.html
+  sitemap.xml
+  robots.txt
   assets/site.css
   assets/nofx.svg
+  assets/ogp.png
   assets/dashboard-page.png
   assets/kurage-crypto-brain-icon.png
 )
