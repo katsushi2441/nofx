@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOFX 日本語コミュニティ版 | kcbrain対応AI自動取引ターミナル</title>
+  <meta name="description" content="NOFXを完全日本語化し、Kurage Crypto BrainとMEXCペーパートレードへ対応した、コミュニティ運営のオープンソースAI自動取引ターミナルです。">
+  <meta name="theme-color" content="#f4f1e8">
+  <link rel="canonical" href="https://nofx.exbridge.jp/nofx.html">
+  <link rel="alternate" hreflang="en" href="https://nofx.exbridge.jp/">
+  <link rel="alternate" hreflang="ja" href="https://nofx.exbridge.jp/nofx.html">
+  <link rel="alternate" hreflang="x-default" href="https://nofx.exbridge.jp/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NOFX 日本語コミュニティ版">
+  <meta property="og:description" content="オープンソースの取引ボディを、Kurage Crypto Brainの知能で動かす。">
+  <meta property="og:url" content="https://nofx.exbridge.jp/nofx.html">
+  <meta property="og:image" content="https://nofx.exbridge.jp/assets/dashboard-page.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/nofx.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header class="topline">
+    <nav class="shell nav" aria-label="メインナビゲーション">
+      <a class="brand" href="nofx.html">
+        <img src="assets/nofx.svg" alt="">
+        <span class="brand-copy"><strong>NOFX</strong><small>JP Community Edition</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#architecture">設計</a>
+        <a href="#features">機能</a>
+        <a href="https://github.com/katsushi2441/nofx/tree/feat/kcbrain-provider" target="_blank" rel="noopener">ソース</a>
+        <a class="lang" href="index.html" lang="en">English</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="statusbar">
+    <div class="shell">
+      <span class="live">日本語版 稼働中</span>
+      <span>AGPL-3.0 · セルフホスト · 非カストディアル</span>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">日本で育てる、コミュニティ版NOFX</span>
+          <h1>AI自動取引を、<em>日本語で考え、日本語で動かす。</em></h1>
+          <p class="lead">オープンソースのAI取引ターミナルNOFXを、操作画面からAIの判断理由まで日本語化。堅牢なGo製取引ボディはそのままに、Kurage Crypto Brainを標準AIとして接続し、MEXCペーパートレードで戦略を安全に検証できます。</p>
+          <div class="actions">
+            <a class="button primary" href="https://exbridge.ddns.net:18336/" target="_blank" rel="noopener">日本語版を起動 <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="https://github.com/katsushi2441/nofx/tree/feat/kcbrain-provider" target="_blank" rel="noopener">稼働ソースを見る</a>
+          </div>
+          <p class="micro-note">オーナーログインが必要 · 実取引はデモ機能ではありません · リスク設定を必ず確認</p>
+        </div>
+
+        <div class="screen-wrap" aria-label="NOFX日本語ダッシュボードのプレビュー">
+          <div class="screen">
+            <div class="screen-bar"><span class="dots"><i></i><i></i><i></i></span><span>NOFX / JAPANESE TERMINAL</span></div>
+            <img src="assets/dashboard-page.png" alt="NOFX AI自動取引ダッシュボード">
+          </div>
+          <div class="floating-card">
+            <img src="assets/kurage-crypto-brain-icon.png" alt="">
+            <div><strong>Kurage Crypto Brain</strong><span>標準AIプロバイダー</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof">
+      <div class="shell proof-grid" aria-label="プロジェクトの特徴">
+        <div class="proof-item"><b>LANGUAGE</b><span>画面・判断理由を日本語化</span></div>
+        <div class="proof-item"><b>INTELLIGENCE</b><span>kcbrain + DeepSeek</span></div>
+        <div class="proof-item"><b>VALIDATION</b><span>MEXCペーパートレード</span></div>
+        <div class="proof-item"><b>LICENSE</b><span>AGPL-3.0でソース公開</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture">
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">OSS Body / Intelligent Brain</span>
+            <h2>取引の安全性はコードで固定し、知能は交換可能に。</h2>
+          </div>
+          <p>NOFXが市場ループ、認証情報、リスク制限、応答検証、注文実行を担当します。kcbrainが担当するのはLLMによる知能部分だけ。AIを進化させても、取引ボディの安全性を崩しません。</p>
+        </div>
+        <div class="architecture">
+          <article class="arch-card body">
+            <span class="arch-label">オープンソースの取引ボディ</span>
+            <h3>NOFX 日本語コミュニティ版</h3>
+            <p>日本語ワークフロー、戦略設定、市場コンテキスト、判断JSONの検証、取引所接続、そしてLLMが変更できない固定リスク制御を提供します。</p>
+            <div class="tags"><span>GO RUNTIME</span><span>REACT UI</span><span>RISK CLAMPS</span><span>MEXC PAPER</span></div>
+          </article>
+          <div class="connector"><span>OPENAI互換API</span></div>
+          <article class="arch-card brain">
+            <span class="arch-label">AIによる取引知能</span>
+            <h3>Kurage Crypto Brain</h3>
+            <p>複数のOSS取引エージェントの知見を固定コミットで利用する、独立した暗号資産判断API。稼働環境ではDeepSeekを利用でき、ローカルLLMにも切り替えられます。</p>
+            <div class="tags"><span>15 SKILLS</span><span>DEEPSEEK</span><span>LOCAL LLM</span><span>API TOKEN</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">日本語版の違い</span>
+            <h2>文字を置き換えただけの翻訳版ではありません。</h2>
+          </div>
+          <p>機械が読むアクション値は英語のまま固定し、画面と人間が読む判断理由を日本語化。自動取引の契約を壊さず、日本語で理解して運用できます。</p>
+        </div>
+        <div class="features">
+          <article class="feature"><b>01 / UI</b><h3>操作全体を日本語化</h3><p>ナビゲーション、設定、戦略、チャート、警告、Telegram案内、AIの判断理由まで日本語で利用できます。</p></article>
+          <article class="feature"><b>02 / BRAIN</b><h3>kcbrainを正式な選択肢に</h3><p>Kurage Crypto Brainを画面から選択。NOFXの市場情報と出力契約を、専用のOpenAI互換APIへ渡します。</p></article>
+          <article class="feature"><b>03 / SAFETY</b><h3>ペーパー取引で検証</h3><p>MEXCの市場データと仮想残高を利用し、取引所へ注文せずに自動取引ループ全体を確認できます。</p></article>
+          <article class="feature"><b>04 / CONTROL</b><h3>AIの外側に固定制御</h3><p>ポジションサイズ、レバレッジ、クールダウン、損失保護、レスポンス検証はGoコードが強制します。</p></article>
+          <article class="feature"><b>05 / OPEN</b><h3>実際の稼働ソースを公開</h3><p>この日本語版で使っているブランチを公開し、ネットワーク利用者のAGPL上の権利を守ります。</p></article>
+          <article class="feature"><b>06 / UPSTREAM</b><h3>NOFXを基盤に独自運営</h3><p>NoFxAiOS/nofxを基盤とする独立したコミュニティ版です。Vergexの公式リリースを名乗りません。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell launch-panel">
+        <div>
+          <span class="section-kicker">稼働中の日本語版</span>
+          <h2>日本語のAI取引ターミナルを開く。</h2>
+          <p>シングルオーナー方式のためログインが必要です。公開画面にはAPIトークンや取引所認証情報を出さず、LPと完全なソースコードのみを一般公開しています。</p>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="https://exbridge.ddns.net:18336/" target="_blank" rel="noopener">NOFXを起動</a>
+          <a class="button secondary" href="https://github.com/katsushi2441/kcbrain" target="_blank" rel="noopener">kcbrainを見る</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell legal-grid">
+        <div class="legal"><b>コミュニティ版です</b><p>Kurage AI Projectが独立して運営しており、NoFxAiOSまたはVergexによる公式版・承認版ではありません。</p></div>
+        <div class="legal"><b>投資助言ではありません</b><p>AIは誤る可能性があります。取引では全資産を失う危険があります。必ずペーパートレードから検証してください。</p></div>
+        <div class="legal"><b>オープンソース</b><p>NOFXの変更部分はAGPL-3.0で公開します。kcbrainは独立したMITライセンスのHTTPサービスです。</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-row">
+      <p>NOFX 日本語コミュニティ版は、AGPL-3.0のNoFxAiOS/nofxを基盤にしています。原著作物の名称・商標は各権利者に帰属します。</p>
+      <div class="footer-links">
+        <a href="index.html">English</a>
+        <a href="https://github.com/katsushi2441/nofx/tree/feat/kcbrain-provider">稼働ソース</a>
+        <a href="https://github.com/NoFxAiOS/nofx">本家NOFX</a>
+        <a href="https://kcbrain.exbridge.jp/">kcbrain</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

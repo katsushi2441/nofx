@@ -11,10 +11,12 @@ const LanguageContext = createContext<LanguageContextType | undefined>(
 )
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  // Initialize language from localStorage or default to English
+  // Keep the user's choice, while making this community edition Japanese-first.
   const [language, setLanguage] = useState<Language>(() => {
     const saved = localStorage.getItem('language')
-    return saved === 'en' || saved === 'zh' || saved === 'id' || saved === 'ja' ? saved : 'en'
+    return saved === 'en' || saved === 'zh' || saved === 'id' || saved === 'ja'
+      ? saved
+      : 'ja'
   })
 
   // Save language to localStorage whenever it changes

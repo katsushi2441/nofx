@@ -54,6 +54,9 @@ export const OFFICIAL_LINKS = {
   get github() { return getVerifiedLink('github') },
 } as const
 
+export const COMMUNITY_SOURCE_URL =
+  'https://github.com/katsushi2441/nofx/tree/feat/kcbrain-provider'
+
 // Brand watermark component data
 export const BRAND_INFO = {
   name: 'NOFX',
