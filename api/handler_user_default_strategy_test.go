@@ -38,7 +38,7 @@ func TestInitUserDefaultConfigsEnablesKCBrainFromEnvironment(t *testing.T) {
 	if model.Provider != "kcbrain" || !model.Enabled {
 		t.Fatalf("kcbrain should be enabled, got provider=%q enabled=%v", model.Provider, model.Enabled)
 	}
-	if model.CustomAPIURL != "" || model.CustomModelName != "gemma4:12b-it-qat" {
+	if model.CustomAPIURL != "" || model.CustomModelName != "deepseek-v4-flash" {
 		t.Fatalf("unexpected kcbrain defaults: url=%q model=%q", model.CustomAPIURL, model.CustomModelName)
 	}
 	if model.APIKey.String() != token {

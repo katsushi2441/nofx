@@ -12,7 +12,7 @@ NOFX now supports using any OpenAI-compatible API format, including:
 
 ### Kurage Crypto Brain
 
-When kcbrain runs on the same host, select **Kurage Crypto Brain** in the AI model settings and enter its `KCBRAIN_API_TOKEN`. NOFX uses `http://127.0.0.1:18328/v1` and `gemma4:12b-it-qat` by default, so no custom URL or model name is required. Market collection, strategy prompts, response validation, risk controls, and exchange execution remain inside NOFX; kcbrain supplies only the LLM completion.
+Kurage Crypto Brain is a paid service on the Bankr x402 rail. Select **Kurage Crypto Brain (x402 paid)** in the AI model settings and enter an EVM private key for a wallet holding USDC on Base — each call is paid per request and answered by DeepSeek. There is no free or self-hosted endpoint. Market collection, strategy prompts, response validation, risk controls, and exchange execution remain inside NOFX; the rail supplies only the LLM completion.
 
 ~~Add trader using custom API in `config.json` (deprecated):~~
 

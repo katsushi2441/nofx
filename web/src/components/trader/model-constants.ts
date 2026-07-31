@@ -32,7 +32,7 @@ export function getModelDisplayName(modelId: string): string {
     case 'claude':
       return 'Claude'
     case 'kcbrain':
-      return 'Kurage Crypto Brain'
+      return 'Kurage Crypto Brain (x402)'
     default:
       return modelId.toUpperCase()
   }
@@ -132,9 +132,9 @@ export const AI_PROVIDER_CONFIG: Record<string, AIProviderConfig> = {
     apiName: 'MiniMax',
   },
   kcbrain: {
-    defaultModel: 'gemma4:12b-it-qat',
-    apiUrl: 'https://github.com/katsushi2441/kcbrain',
-    apiName: 'Kurage Crypto Brain',
+    defaultModel: 'deepseek-v4-flash',
+    apiUrl: 'https://x402.bankr.bot/0x444fadbd6e1fed0cfbf7613b6c9f91b9021eecbd',
+    apiName: 'Kurage Crypto Brain (x402 paid)',
   },
   claw402: {
     defaultModel: DEFAULT_CLAW402_MODEL,

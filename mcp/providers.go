@@ -28,7 +28,8 @@ const (
 	DefaultMiniMaxBaseURL = "https://api.minimax.io/v1"
 	DefaultMiniMaxModel   = "MiniMax-M2.7"
 
-	// Default Kurage Crypto Brain configuration for a local kcbrain service.
-	DefaultKCBrainBaseURL = "http://127.0.0.1:18328/v1"
-	DefaultKCBrainModel   = "gemma4:12b-it-qat"
+	// Kurage Crypto Brain is a paid service on the Bankr x402 rail (USDC on
+	// Base, answered by DeepSeek). There is no free or local endpoint.
+	DefaultKCBrainBaseURL = "https://x402.bankr.bot/0x444fadbd6e1fed0cfbf7613b6c9f91b9021eecbd/llm2api/v1/chat/completions"
+	DefaultKCBrainModel   = "deepseek-v4-flash"
 )
