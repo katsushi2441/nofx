@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NOFX Japanese Community Edition | AI Trading with kcbrain</title>
   <meta name="description" content="A community-maintained Japanese edition of the NOFX open-source AI trading terminal, integrated with Kurage Crypto Brain and MEXC paper trading.">
-  <meta name="keywords" content="NOFX, AI trading, open source trading bot, Japanese AI trading, kcbrain, Kurage Crypto Brain, MEXC paper trading">
+  <meta name="keywords" content="vibe trading, vibe coding, NOFX, AI trading, open source trading bot, Japanese AI trading, kcbrain, Kurage Crypto Brain, MEXC paper trading">
   <meta name="author" content="Kurage AI Project">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
   <meta name="theme-color" content="#f4f1e8">
@@ -77,6 +77,27 @@
       document.head.appendChild(s);
     })();
   </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nofx.exbridge.jp/#vibe-trading",
+      "name": "Vibe trading",
+      "alternateName": ["バイブトレーディング"],
+      "description": "Describing a trading strategy to an AI in plain language, letting it write the code, and growing the strategy by judging it on backtest numbers. It applies the idea of vibe coding to building and running trading strategies."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"What is vibe trading?","acceptedAnswer":{"@type":"Answer","text":"Vibe trading means describing a trading strategy to an AI in plain language, letting the AI write the code, and deciding whether to keep it based on backtest numbers. Humans supply the hypothesis, the AI supplies the code, and the data decides."}},
+        {"@type":"Question","name":"How does NOFX fit into vibe trading?","acceptedAnswer":{"@type":"Answer","text":"It is the execution environment for strategies you built with an AI. Being an open-source trading terminal, you can swap in your own strategy code and combine it with kcbrain's AI judgment gate. Start with paper trading."}}
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
   <header class="topline">
@@ -203,6 +224,12 @@
         <div class="legal"><b>Community edition</b><p>Independently maintained by the Kurage AI Project and not affiliated with or endorsed by NoFxAiOS or Vergex.</p></div>
         <div class="legal"><b>No investment advice</b><p>AI outputs can be inaccurate. Trading can result in total loss. Verify every strategy and begin with paper trading.</p></div>
         <div class="legal"><b>Open-source obligations</b><p>NOFX modifications are distributed under AGPL-3.0. kcbrain remains a separate MIT-licensed HTTP service.</p></div>
+      </div>
+    </section>
+      <section class="section" id="vibe-trading">
+      <div class="shell">
+        <h2>The execution environment for vibe trading</h2>
+        <p>Growing a strategy by describing it to an AI and letting backtest numbers decide is what we call <strong>vibe trading</strong>. NOFX is the <strong>open-source environment that actually runs</strong> those strategies, with your own code and an optional kcbrain judgment gate. Full toolkit: <a href="https://katsushi2441.github.io/vwork/blog/2026-07-31-vibe-trading-tools-guide.html">vibe trading guide</a>. Systems in production: <a href="https://kfreqai.exbridge.jp/">kfreqai (crypto)</a> and <a href="https://kfxai.exbridge.jp/">kfxai (FX)</a>.</p>
       </div>
     </section>
   </main>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NOFX 日本語コミュニティ版 | kcbrain対応AI自動取引ターミナル</title>
   <meta name="description" content="NOFXを完全日本語化し、Kurage Crypto BrainとMEXCペーパートレードへ対応した、コミュニティ運営のオープンソースAI自動取引ターミナルです。">
-  <meta name="keywords" content="NOFX日本語版, AI自動取引, オープンソース取引bot, kcbrain, Kurage Crypto Brain, MEXCペーパートレード">
+  <meta name="keywords" content="バイブトレーディング, バイブコーディング, NOFX日本語版, AI自動取引, オープンソース取引bot, kcbrain, Kurage Crypto Brain, MEXCペーパートレード">
   <meta name="author" content="Kurage AI Project">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
   <meta name="theme-color" content="#f4f1e8">
@@ -77,6 +77,41 @@
       document.head.appendChild(s);
     })();
   </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://nofx.exbridge.jp/nofx.html#vibe-trading",
+      "name": "バイブトレーディング",
+      "alternateName": ["Vibe Trading"],
+      "description": "取引戦略のアイデアを日本語でAIに伝えてコードに落とし、バックテストの数字で検証しながら戦略を育てていく運用スタイル。コードをAIに書かせる「バイブコーディング」をトレードに応用した言葉。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "バイブトレーディングとは何ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "取引戦略のアイデアを日本語でAIに伝えてコードに落とし、バックテストの数字で検証しながら戦略を育てていく運用スタイルです。仮説を出すのは人間、コードにするのはAI、正しいかを決めるのはバックテストの数字、という分業が特徴です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "NOFX日本語版はバイブトレーディングでどう使いますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AIと相談して作った戦略を実際に動かす実行環境として使います。オープンソースの自動取引ターミナルなので戦略コードを自分で差し替えられ、kcbrainのAI判断ゲートを組み合わせることもできます。まずはペーパートレードで検証してください。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
   <header class="topline">
@@ -203,6 +238,12 @@
         <div class="legal"><b>コミュニティ版です</b><p>Kurage AI Projectが独立して運営しており、NoFxAiOSまたはVergexによる公式版・承認版ではありません。</p></div>
         <div class="legal"><b>投資助言ではありません</b><p>AIは誤る可能性があります。取引では全資産を失う危険があります。必ずペーパートレードから検証してください。</p></div>
         <div class="legal"><b>オープンソース</b><p>NOFXの変更部分はAGPL-3.0で公開します。kcbrainは独立したMITライセンスのHTTPサービスです。</p></div>
+      </div>
+    </section>
+    <section class="section" id="vibe-trading">
+      <div class="shell">
+        <h2>バイブトレーディングの実行環境として</h2>
+        <p>戦略のアイデアを日本語でAIに伝え、バックテストの数字で検証しながら育てる運用スタイルを<strong>バイブトレーディング</strong>と呼んでいます。NOFX日本語版は、そうして作った戦略を<strong>実際に動かすためのオープンソース実行環境</strong>です。戦略コードを差し替えられ、kcbrainのAI判断ゲートも組み合わせられます。実践するツール一式は<a href="https://katsushi2441.github.io/vwork/blog/2026-07-31-vibe-trading-tools-guide.html">バイブトレーディング実践ガイド</a>、動いているシステムは<a href="https://kfreqai.exbridge.jp/kfreqai.html">kfreqai（暗号資産）</a>と<a href="https://kfxai.exbridge.jp/kfxai.html">kfxai（FX）</a>にあります。</p>
       </div>
     </section>
   </main>
